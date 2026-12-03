@@ -75,6 +75,10 @@ $last_updated = sp_field( 'legal_updated', 'November 2026' );
       <p>This information helps us improve the performance, security and usability of our website.</p>
       <?php /* The Travel Planner's look-up counter: the line Travel Planner > Look-ups gives. Keep it while counting is on. */ ?>
       <p><strong>Travel Planner</strong> — Our travel planner counts how many times each country is looked up each month. It keeps only the country and the month: nothing about you, no cookie and no IP address.</p>
+      <?php /* The Travel Planner's emails, reminders and contacts list: the lines Travel Planner > Email and Settings > Reminders give. Keep them while email reminders are on (agreed by the client; added 2 December 2026). */ ?>
+      <p>The emails our travel planner sends are sent for us by Brevo, an email service. It holds your email address, and your first name and trip if you asked us to keep in touch, on our behalf and for that purpose only.</p>
+      <p>If you ask our travel planner for an email reminder, we keep your email address, your first name if you give one, the country and your travel date until the reminder is sent or you cancel it, and then delete them. We email you once to confirm and once to remind you.</p>
+      <p>If you also ask our travel planner to keep in touch, we keep your first name, your email address, the country and your travel date to email you travel health news and offers, until you unsubscribe. Every email has a link to do that.</p>
 
       <h3>How We Use Your Information</h3>
       <p>We may use your personal information to:</p>
