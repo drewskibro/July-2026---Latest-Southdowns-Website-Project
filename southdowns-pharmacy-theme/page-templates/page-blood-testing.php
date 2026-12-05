@@ -110,7 +110,7 @@ if ( empty( $bt_faqs ) ) {
         [ 'q' => 'Do I need a GP referral?',
           'a' => 'No. All of our blood tests are private services you can book directly — no GP referral and no waiting list.' ],
         [ 'q' => 'How quickly will I get my results?',
-          'a' => 'Turnaround varies by test, but results are typically available within 24–48 hours. Your pharmacist will talk you through what they mean and any recommended next steps.' ],
+          'a' => 'Turnaround varies by test, but results are typically available within 48–72 hours. Your pharmacist will talk you through what they mean and any recommended next steps.' ],
         [ 'q' => 'Do I need to fast before my test?',
           'a' => 'Some tests (for example cholesterol) may require you to fast beforehand. Any preparation needed will be confirmed when you book — if you are unsure, please ask our team.' ],
         [ 'q' => 'Is the appointment private and confidential?',
@@ -218,7 +218,7 @@ if ( empty( $bt_faqs ) ) {
     <!-- Roundel 2 — RESULTS -->
     <div class="absolute z-30 flex flex-col items-center" style="left:50%;top:50%;transform:translate(-50%,-50%);">
       <div style="width:148px;height:148px;border-radius:50%;background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 50%,#3b82f6 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(29,78,216,0.5),0 0 0 6px rgba(255,255,255,0.5),0 8px 32px rgba(29,78,216,0.35);padding:0 10px;text-align:center;">
-        <span style="<?php echo $bt_txt; ?>font-size:20px;font-weight:800;color:#fff;line-height:1;">24&ndash;48h</span>
+        <span style="<?php echo $bt_txt; ?>font-size:20px;font-weight:800;color:#fff;line-height:1;">48&ndash;72h</span>
         <span style="<?php echo $bt_txt; ?>font-size:12px;font-weight:700;color:#fff;line-height:1.2;margin-top:3px;">RESULTS</span>
         <span style="<?php echo $bt_txt; ?>font-size:10px;font-weight:600;color:rgba(255,255,255,0.8);line-height:1.3;margin-top:3px;">No GP Referral</span>
       </div>
@@ -242,7 +242,7 @@ if ( empty( $bt_faqs ) ) {
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 yf-reveal">
       <?php
       $bt_stats = [
-          [ 'value' => '24&ndash;48h', 'label' => 'Typical Results' ],
+          [ 'value' => '48&ndash;72h', 'label' => 'Typical Results' ],
           [ 'value' => 'No Referral', 'label' => 'GP Not Needed' ],
           [ 'value' => 'Private',     'label' => '&amp; Confidential' ],
           [ 'value' => 'GPhC',        'label' => 'Registered Pharmacists' ],
@@ -407,7 +407,7 @@ if ( empty( $bt_faqs ) ) {
       $bt_steps = [
           [ 'n' => '1', 'title' => 'Book Online', 'desc' => 'Choose your test and a convenient time at Bosmere Pharmacy, Havant. No GP referral needed.' ],
           [ 'n' => '2', 'title' => 'Quick Appointment', 'desc' => 'Visit Bosmere Pharmacy in Havant. Your sample is taken by trained staff in a discreet, professional setting.' ],
-          [ 'n' => '3', 'title' => 'Lab Analysis', 'desc' => 'Your sample is analysed and results are typically ready within 24&ndash;48 hours.' ],
+          [ 'n' => '3', 'title' => 'Lab Analysis', 'desc' => 'Your sample is analysed and results are typically ready within 48&ndash;72 hours.' ],
       ];
       foreach ( $bt_steps as $st ) : ?>
       <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
@@ -489,7 +489,7 @@ if ( empty( $bt_faqs ) ) {
       <?php
       $bt_why = [
           [ 'title' => 'No GP Referral', 'desc' => 'Book any test directly &mdash; no referral, no waiting list.', 'icon' => '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/>' ],
-          [ 'title' => 'Rapid Results', 'desc' => 'Results typically within 24&ndash;48 hours, explained by your pharmacist.', 'icon' => '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>' ],
+          [ 'title' => 'Rapid Results', 'desc' => 'Results typically within 48&ndash;72 hours, explained by your pharmacist.', 'icon' => '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>' ],
           [ 'title' => 'GPhC-Registered Team', 'desc' => 'Every test is handled by qualified, regulated professionals.', 'icon' => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>' ],
           [ 'title' => 'Private &amp; Confidential', 'desc' => 'Discreet appointments and results handled in strict confidence.', 'icon' => '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' ],
           [ 'title' => 'Dedicated Phlebotomy Centre', 'desc' => 'Bosmere Pharmacy offers our full range under one roof.', 'icon' => '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>' ],
