@@ -207,15 +207,20 @@ function sp_pricing(): array {
 	return sp_pricing_stock( sp_pricing_rows() );
 }
 
-/** While private flu is out of stock (Flu Vaccinations page switch), its prices say so. */
+/** While private flu is out of stock, or NHS flu unavailable (Flu Vaccinations page switches), their prices say so. */
 function sp_pricing_stock( array $cats ): array {
-	if ( ! function_exists( 'sp_private_flu_out_of_stock' ) || ! sp_private_flu_out_of_stock() ) {
+	$priv = function_exists( 'sp_private_flu_out_of_stock' ) && sp_private_flu_out_of_stock();
+	$nhs  = function_exists( 'sp_nhs_flu_unavailable' ) && sp_nhs_flu_unavailable();
+	if ( ! $priv && ! $nhs ) {
 		return $cats;
 	}
 	foreach ( $cats as &$cat ) {
 		foreach ( $cat['services'] as &$svc ) {
-			if ( false !== stripos( (string) $svc['name'], 'private flu' ) ) {
+			$name = (string) $svc['name'];
+			if ( $priv && false !== stripos( $name, 'private flu' ) ) {
 				$svc['price'] = 'Out of stock';
+			} elseif ( $nhs && false !== stripos( $name, 'nhs flu' ) ) {
+				$svc['price'] = 'Unavailable';
 			}
 		}
 		unset( $svc );

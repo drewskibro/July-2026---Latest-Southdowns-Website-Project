@@ -18,6 +18,9 @@ $phone       = sp_phone();
 // ── Hero ───────────────────────────────────────────────────────────────────
 $fv_hero_image    = ( function_exists( 'get_field' ) ? get_field( 'fv_hero_image' ) : '' ) ?: 'https://southdownspharmacygroup.kinsta.cloud/wp-content/uploads/2026/06/fluvacc.png';
 $fv_hero_badge    = sp_field( 'fv_hero_badge',    'NHS &amp; Private &middot; Same-Day Appointments' );
+if ( sp_private_flu_out_of_stock() && sp_nhs_flu_unavailable() ) {
+    $fv_hero_badge = 'Flu Vaccinations &middot; Currently Unavailable';
+}
 $fv_hero_headline = sp_field( 'fv_hero_headline', 'Protect Yourself This Flu Season' );
 $fv_hero_body     = sp_field( 'fv_hero_body',     'Private flu jabs and NHS flu vaccinations at Southdowns Pharmacy Group. Quick, convenient protection against this year&rsquo;s seasonal flu strain &mdash; available across Emsworth, Havant, Leigh Park and Rowlands Castle.' );
 
@@ -30,6 +33,27 @@ $fv_stats = sp_rows( 'fv_stats', [
 ], [ 'value' => 'value', 'label' => 'label', 'caption' => 'caption' ] );
 // Private flu out of stock (switch on this page's Private Flu Jab tab): its stat says so.
 $fv_priv_out = sp_private_flu_out_of_stock();
+$fv_nhs_out  = sp_nhs_flu_unavailable();
+$fv_all_out  = $fv_priv_out && $fv_nhs_out;
+// What the hero says when either kind of flu jab is unavailable.
+$fv_notice = $fv_all_out
+    ? 'NHS and private flu jabs are not available at the moment. We&rsquo;ll update this page as soon as they are.'
+    : ( $fv_priv_out ? 'Private flu jabs are currently out of stock. NHS flu vaccinations are still available for eligible patients.'
+    : ( $fv_nhs_out ? 'NHS flu jabs are not available at the moment. Private flu jabs can still be booked.' : '' ) );
+if ( $fv_nhs_out ) {
+    foreach ( $fv_stats as &$fv_s ) {
+        if ( false !== stripos( wp_strip_all_tags( (string) ( $fv_s['label'] ?? '' ) ), 'nhs' ) ) {
+            $fv_s['caption'] = 'Currently unavailable';
+        }
+    }
+    unset( $fv_s );
+}
+if ( $fv_all_out ) {
+    // No same-day claim when nothing can be booked.
+    $fv_stats = array_values( array_filter( $fv_stats, function ( $s ) {
+        return false === stripos( wp_strip_all_tags( (string) ( $s['value'] ?? '' ) . ' ' . ( $s['label'] ?? '' ) ), 'same day' );
+    } ) );
+}
 if ( $fv_priv_out ) {
     foreach ( $fv_stats as &$fv_s ) {
         if ( false !== stripos( wp_strip_all_tags( (string) ( $fv_s['label'] ?? '' ) ), 'private flu' ) ) {
@@ -108,6 +132,13 @@ $fv_steps = sp_rows( 'fv_steps', [
     </div>
     <h1 class="text-white text-3xl font-semibold leading-tight mb-4 font-jost" style="line-height:1.2;"><?php echo esc_html( $fv_hero_headline ); ?></h1>
     <p class="text-white text-base leading-relaxed mb-5 font-jost"><?php echo wp_kses_post( $fv_hero_body ); ?></p>
+    <?php if ( $fv_notice ) : ?>
+    <div class="flex items-start gap-2.5 rounded-xl px-4 py-3 mb-5 font-jost" style="background:#fef2f2;color:#991b1b;" data-fv-notice>
+      <svg class="flex-shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      <p class="text-sm font-semibold leading-snug"><?php echo $fv_notice; ?></p>
+    </div>
+    <?php endif; ?>
+    <?php if ( ! $fv_all_out ) : ?>
     <div class="flex flex-wrap gap-3 mb-4">
       <a href="<?php echo esc_url( $booking_url ); ?>" class="inline-flex items-center gap-2 bg-white text-blue-700 text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg font-jost">
         Book Now
@@ -115,6 +146,7 @@ $fv_steps = sp_rows( 'fv_steps', [
       </a>
     </div>
     <p class="text-white/90 text-sm font-jost">Same-day appointments typically available &middot; No referral needed</p>
+    <?php endif; ?>
   </div>
 
   <!-- Desktop -->
@@ -126,21 +158,31 @@ $fv_steps = sp_rows( 'fv_steps', [
       </div>
       <h1 class="text-white text-4xl lg:text-[50px] font-semibold leading-tight mb-6 font-jost" style="line-height:1.1;"><?php echo esc_html( $fv_hero_headline ); ?></h1>
       <p class="text-white text-lg lg:text-xl leading-relaxed mb-6 font-jost"><?php echo wp_kses_post( $fv_hero_body ); ?></p>
+      <?php if ( $fv_notice ) : ?>
+      <div class="flex items-start gap-3 rounded-xl px-5 py-4 mb-6 font-jost" style="background:#fef2f2;color:#991b1b;" data-fv-notice>
+        <svg class="flex-shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <p class="text-base font-semibold leading-snug"><?php echo $fv_notice; ?></p>
+      </div>
+      <?php endif; ?>
       <div class="flex flex-wrap gap-3 mb-6">
+        <?php if ( ! $fv_all_out ) : ?>
         <a href="<?php echo esc_url( $booking_url ); ?>" class="inline-flex items-center gap-2 bg-white text-blue-700 text-base font-semibold px-6 py-3 rounded-full hover:bg-blue-50 transition-colors shadow-lg font-jost">
           Book Now
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </a>
+        <?php endif; ?>
         <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="inline-flex items-center gap-2 border-2 border-white text-white text-base font-semibold px-6 py-3 rounded-full hover:bg-white hover:text-blue-700 transition-colors font-jost">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
           All Services
         </a>
       </div>
+      <?php if ( ! $fv_all_out ) : ?>
       <div class="flex flex-wrap gap-x-6 gap-y-2 text-white/90 text-sm font-jost">
         <span class="flex items-center gap-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> NHS &amp; Private Jabs</span>
         <span class="flex items-center gap-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Same-Day Available</span>
         <span class="flex items-center gap-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> Expert Pharmacists</span>
       </div>
+      <?php endif; ?>
     </div>
 
     <div class="w-1/2 min-h-[500px] lg:min-h-[600px] bg-cover bg-center" style="background-image: url('<?php echo esc_url( $fv_hero_image ); ?>');"></div>
@@ -187,12 +229,14 @@ $fv_steps = sp_rows( 'fv_steps', [
         <div class="space-y-4 text-lg text-gray-600 leading-relaxed font-jost">
           <?php echo sp_field( 'fv_intro_body', '<p>For most people the flu is a miserable week in bed &mdash; but for some it can be serious, even life-threatening, particularly those with underlying health conditions. A seasonal flu vaccine is one of the simplest, most effective ways to reduce your risk of illness and its complications.</p><p>Whether you choose a free <strong>NHS flu vaccination</strong> or a convenient <strong>private flu jab</strong>, getting protected against this year&rsquo;s strain gives you peace of mind &mdash; less time off work, and a layer of protection for the vulnerable people around you.</p><p>The best time to be vaccinated is in <strong>autumn or early winter</strong>, before flu starts circulating widely. Left it late? Don&rsquo;t worry &mdash; private flu vaccination remains available throughout the season.</p>' ); ?>
         </div>
+        <?php if ( ! $fv_all_out ) : ?>
         <div class="mt-8 flex flex-wrap gap-4">
           <a href="<?php echo esc_url( $booking_url ); ?>" class="inline-flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-full shadow-lg font-jost transition-opacity hover:opacity-90" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);">
             <?php echo sp_field( 'fv_intro_btn', 'Book Your Flu Jab' ); ?>
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
         </div>
+        <?php endif; ?>
       </div>
       <div class="fv-reveal" data-delay="2">
         <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/3]">
@@ -211,6 +255,12 @@ $fv_steps = sp_rows( 'fv_steps', [
 <section class="py-16 md:py-24 bg-white relative overflow-hidden border-t border-gray-100" id="nhs-eligibility">
   <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-50/50 rounded-full -translate-x-1/3 translate-y-1/3 blur-3xl"></div>
   <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <?php if ( $fv_nhs_out ) : ?>
+    <div class="max-w-3xl mx-auto mb-10 flex items-start gap-3 rounded-xl px-5 py-4 font-jost" style="background:#fef2f2;color:#991b1b;" data-fv-notice>
+      <svg class="flex-shrink-0 mt-0.5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      <p class="text-base font-semibold leading-snug">NHS flu jabs are not available at the moment. The information below explains who qualifies when they return.</p>
+    </div>
+    <?php endif; ?>
     <div class="text-center mb-14">
       <div class="premium-badge flex items-center justify-center gap-4 mb-6">
         <div class="badge-rule w-10 h-px bg-slate-800/20"></div>
@@ -300,10 +350,17 @@ $fv_steps = sp_rows( 'fv_steps', [
           </div>
           <?php if ( $fv_priv_out ) : ?>
           <p class="text-blue-100 text-lg leading-relaxed mb-7 font-jost">We&rsquo;ve run out of private flu vaccine for now, so private flu jabs can&rsquo;t be booked at the moment. We&rsquo;ll update this page as soon as more stock arrives.</p>
+          <?php if ( ! $fv_nhs_out ) : ?>
           <a href="#nhs-eligibility" class="inline-flex items-center gap-2 bg-white text-blue-700 font-bold px-7 py-3.5 rounded-full hover:bg-blue-50 transition-colors shadow-lg font-jost">
             Check if you qualify for a free NHS flu jab
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
+          <?php else : ?>
+          <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="inline-flex items-center gap-2 bg-white text-blue-700 font-bold px-7 py-3.5 rounded-full hover:bg-blue-50 transition-colors shadow-lg font-jost">
+            See our other services
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+          <?php endif; ?>
           <?php else : ?>
           <p class="text-blue-100 text-lg leading-relaxed mb-7 font-jost"><?php echo sp_field( 'fv_priv_body', 'Don&rsquo;t qualify for a free NHS vaccination? Our convenient private flu jab service gives adults fast, reliable protection against seasonal flu &mdash; no appointment marathon, no GP referral.' ); ?></p>
           <ul class="space-y-3 mb-8">
@@ -332,7 +389,9 @@ $fv_steps = sp_rows( 'fv_steps', [
         <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-5 font-jost">Private Flu Jabs Are Currently Out of Stock</h2>
         <div class="space-y-4 text-lg text-gray-600 leading-relaxed font-jost">
           <p>Our private flu vaccine has run out for this season, so we can&rsquo;t book private flu jabs at the moment. We&rsquo;ll update this page as soon as more stock arrives.</p>
+          <?php if ( ! $fv_nhs_out ) : ?>
           <p>You may be able to get a free NHS flu vaccination instead. <a href="#nhs-eligibility" class="text-blue-600 font-semibold underline underline-offset-2">Check who qualifies</a>.</p>
+          <?php endif; ?>
         </div>
         <?php else : ?>
         <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-5 font-jost"><?php echo sp_field( 'fv_priv_r_heading', 'Where Can I Get a Private Flu Jab?' ); ?></h2>
@@ -357,6 +416,7 @@ $fv_steps = sp_rows( 'fv_steps', [
 </section>
 
 
+<?php if ( ! $fv_all_out ) : /* how to book: nothing to book while flu jabs are unavailable */ ?>
 <!-- ============================================================
      S7: HOW IT WORKS — 3 photo steps
      ============================================================ -->
@@ -388,6 +448,7 @@ $fv_steps = sp_rows( 'fv_steps', [
     </div>
   </div>
 </section>
+<?php endif; ?>
 
 
 <!-- ============================================================
@@ -404,7 +465,7 @@ $fv_steps = sp_rows( 'fv_steps', [
         <span class="badge-text text-slate-500 text-sm font-light tracking-[0.15em] uppercase font-jost">Hampshire Locations</span>
       </div>
       <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-6 font-jost"><?php echo sp_field( 'fv_loc_heading', 'Visit Your Nearest Flu Clinic' ); ?></h2>
-      <p class="text-lg md:text-xl text-gray-500 max-w-3xl mx-auto leading-relaxed font-jost"><?php echo sp_field( 'fv_loc_intro', 'All four Southdowns Pharmacy locations offer NHS and private flu vaccinations. Same-day appointments usually available &mdash; call ahead to confirm.' ); ?></p>
+      <p class="text-lg md:text-xl text-gray-500 max-w-3xl mx-auto leading-relaxed font-jost"><?php echo $fv_all_out ? 'Our four Southdowns Pharmacy branches. Flu jabs are not available at the moment, but our pharmacists are here for everything else.' : sp_field( 'fv_loc_intro', 'All four Southdowns Pharmacy locations offer NHS and private flu vaccinations. Same-day appointments usually available &mdash; call ahead to confirm.' ); ?></p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -439,9 +500,11 @@ $fv_steps = sp_rows( 'fv_steps', [
             </div>
             <?php endif; ?>
           </div>
+          <?php if ( ! $fv_all_out ) : ?>
           <a href="<?php echo esc_url( $booking_url ); ?>" class="mt-auto block text-center text-blue-700 font-semibold text-sm py-2.5 rounded-full border border-blue-200 hover:border-blue-400 hover:bg-blue-50 transition-colors font-jost">
             Book at This Branch
           </a>
+          <?php endif; ?>
         </div>
       </div>
       <?php endforeach; ?>
@@ -471,10 +534,10 @@ $fv_steps = sp_rows( 'fv_steps', [
   <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
     <div class="premium-badge flex items-center justify-center gap-4 mb-8">
       <div class="badge-rule w-10 h-px bg-white/15"></div>
-      <span class="badge-text text-white/70 text-sm font-light tracking-[0.15em] uppercase font-jost"><?php echo sp_field( 'fv_cta_eyebrow', 'Same-Day Appointments Available' ); ?></span>
+      <span class="badge-text text-white/70 text-sm font-light tracking-[0.15em] uppercase font-jost"><?php echo $fv_all_out ? 'Flu Vaccinations' : sp_field( 'fv_cta_eyebrow', 'Same-Day Appointments Available' ); ?></span>
     </div>
-    <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 font-jost" style="line-height:1.1;"><?php echo sp_field( 'fv_cta_heading', 'Book Your Flu<br/>Vaccination Today' ); ?></h2>
-    <p class="text-xl text-blue-100 leading-relaxed mb-10 max-w-2xl mx-auto font-jost"><?php echo sp_field( 'fv_cta_body', 'Beat the seasonal rush. Book your private flu jab or NHS flu vaccination at any Southdowns Pharmacy &mdash; quick, convenient protection from Hampshire&rsquo;s trusted pharmacy group.' ); ?></p>
+    <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 font-jost" style="line-height:1.1;"><?php echo $fv_all_out ? 'Flu Jabs Are<br/>Currently Unavailable' : sp_field( 'fv_cta_heading', 'Book Your Flu<br/>Vaccination Today' ); ?></h2>
+    <p class="text-xl text-blue-100 leading-relaxed mb-10 max-w-2xl mx-auto font-jost"><?php echo $fv_all_out ? 'We&rsquo;ll update this page as soon as NHS and private flu jabs are available again. In the meantime, our pharmacists are here for everything else.' : sp_field( 'fv_cta_body', 'Beat the seasonal rush. Book your private flu jab or NHS flu vaccination at any Southdowns Pharmacy &mdash; quick, convenient protection from Hampshire&rsquo;s trusted pharmacy group.' ); ?></p>
 
     <div class="flex flex-wrap justify-center gap-3 mb-10">
       <?php
@@ -485,6 +548,13 @@ $fv_steps = sp_rows( 'fv_steps', [
         ['<polyline points="20 6 9 17 4 12"/>', 'NHS &amp; Private Jabs'],
         ['<path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>', '£27.50 Private Flu Jab'],
       ], [ 1 => 'text' ] );
+      if ( $fv_all_out ) {
+          // No same-day or "NHS & private" pills when no flu jab can be booked.
+          $fv_pills = array_values( array_filter( $fv_pills, function ( $pl ) {
+              $t = strtolower( wp_strip_all_tags( html_entity_decode( (string) ( $pl[1] ?? '' ) ) ) );
+              return false === strpos( $t, 'same-day' ) && false === strpos( $t, 'nhs & private' );
+          } ) );
+      }
       if ( $fv_priv_out ) {
           // No price pill for a jab that cannot be booked.
           $fv_pills = array_values( array_filter( $fv_pills, function ( $pl ) {
@@ -500,8 +570,8 @@ $fv_steps = sp_rows( 'fv_steps', [
     </div>
 
     <div class="flex flex-wrap justify-center gap-4">
-      <a href="<?php echo esc_url( $booking_url ); ?>" class="inline-flex items-center gap-2 bg-white text-blue-700 font-bold text-lg px-8 py-4 rounded-full hover:bg-blue-50 transition-colors shadow-xl font-jost">
-        Book Your Flu Jab
+      <a href="<?php echo esc_url( $fv_all_out ? home_url( '/services/' ) : $booking_url ); ?>" class="inline-flex items-center gap-2 bg-white text-blue-700 font-bold text-lg px-8 py-4 rounded-full hover:bg-blue-50 transition-colors shadow-xl font-jost">
+        <?php echo $fv_all_out ? 'See Our Services' : 'Book Your Flu Jab'; ?>
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
     </div>
