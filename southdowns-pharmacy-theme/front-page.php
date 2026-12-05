@@ -124,7 +124,7 @@ $s3_img = sp_field( 'home_s3_image', get_template_directory_uri() . '/assets/img
       <div class="md:hidden absolute inset-0 flex flex-col justify-end px-6 pt-8 pb-20 z-10 hero-legible">
         <div class="premium-badge flex items-center justify-start gap-4 mb-4 self-start">
           <div class="badge-rule w-8 h-px bg-white/30"></div>
-          <span class="badge-text text-white/90 text-xs font-normal tracking-[0.15em] uppercase font-jost">Results in 24&ndash;48 Hours</span>
+          <span class="badge-text text-white/90 text-xs font-normal tracking-[0.15em] uppercase font-jost">Results in 48&ndash;72 Hours</span>
         </div>
         <h1 class="text-white text-3xl font-semibold tracking-tight leading-tight mb-4 font-jost" style="line-height:1.2;"><?php echo sp_field( 'home_s3_heading', '<span class="serif-accent">Comprehensive</span> blood testing' ); ?></h1>
         <p class="text-white text-base font-normal leading-relaxed mb-5 font-jost"><?php echo sp_field( 'home_s3_subtext', 'Same day blood test appointments available across 4 Hampshire locations. Vitamin B12 deficiency testing and full health screening.' ); ?></p>
@@ -134,13 +134,13 @@ $s3_img = sp_field( 'home_s3_image', get_template_directory_uri() . '/assets/img
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
         </div>
-        <p class="hero-note text-white text-sm font-medium leading-relaxed font-jost">Results typically available within 24-48 hours.</p>
+        <p class="hero-note text-white text-sm font-medium leading-relaxed font-jost">Results typically available within 48&ndash;72 hours.</p>
       </div>
       <div class="hidden md:flex">
         <div class="w-1/2 min-h-[560px] lg:min-h-[660px] flex flex-col justify-center px-12 lg:px-16 py-12" style="background-color:#196bdc;">
           <div class="premium-badge flex items-center justify-start gap-4 mb-6 self-start">
             <div class="badge-rule w-10 h-px bg-white/30"></div>
-            <span class="badge-text text-white/80 text-sm font-normal tracking-[0.15em] uppercase font-jost">Results in 24&ndash;48 Hours &middot; 4 Locations</span>
+            <span class="badge-text text-white/80 text-sm font-normal tracking-[0.15em] uppercase font-jost">Results in 48&ndash;72 Hours &middot; 4 Locations</span>
           </div>
           <h1 class="text-white text-4xl lg:text-[50px] font-semibold tracking-tight leading-tight mb-6 font-jost" style="line-height:1.1;"><?php echo sp_field( 'home_s3_heading', '<span class="serif-accent">Comprehensive</span> blood testing' ); ?></h1>
           <p class="text-white text-lg lg:text-xl font-normal leading-relaxed mb-6 font-jost"><?php echo sp_field( 'home_s3_subtext', 'Same day blood test appointments available across 4 Hampshire locations. Vitamin B12 deficiency testing and full health screening.' ); ?></p>
@@ -152,7 +152,7 @@ $s3_img = sp_field( 'home_s3_image', get_template_directory_uri() . '/assets/img
           </div>
           <div class="hero-features flex flex-wrap gap-x-6 gap-y-2 text-white text-sm font-semibold font-jost">
             <span class="flex items-center gap-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Same-Day Available</span>
-            <span class="flex items-center gap-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 24&ndash;48hr Results</span>
+            <span class="flex items-center gap-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 48&ndash;72hr Results</span>
             <span class="flex items-center gap-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> B12 &amp; Full Screening</span>
           </div>
         </div>
