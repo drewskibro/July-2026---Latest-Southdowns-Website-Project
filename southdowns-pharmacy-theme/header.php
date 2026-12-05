@@ -136,7 +136,7 @@ $destinations = [
                     <div class="mega-dd-title">NHS Services</div>
                     <a href="<?php echo esc_url( home_url( '/flu-vaccinations/' ) ); ?>" class="mega-dd-link">
                       <div class="mega-dd-link-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.249-8.25-3.286z"/></svg></div>
-                      <div class="mega-dd-link-content"><span class="mega-dd-link-name">NHS Flu Vaccination</span><span class="mega-dd-link-desc">Free flu jabs for eligible patients</span></div>
+                      <div class="mega-dd-link-content"><span class="mega-dd-link-name">NHS Flu Vaccination</span><span class="mega-dd-link-desc"><?php echo sp_nhs_flu_unavailable() ? 'Currently unavailable' : 'Free flu jabs for eligible patients'; ?></span></div>
                     </a>
                     <a href="<?php echo esc_url( home_url( '/blood-pressure-checks/' ) ); ?>" class="mega-dd-link">
                       <div class="mega-dd-link-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2-6 4 12 2-6h6"/></svg></div>

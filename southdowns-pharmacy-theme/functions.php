@@ -484,6 +484,19 @@ function sp_private_flu_out_of_stock(): bool {
     return $out;
 }
 
+/**
+ * Whether NHS flu jabs are unavailable: the "NHS flu unavailable" switch on the
+ * Flu Vaccinations page (Private Flu Jab tab). Turn off when they return.
+ */
+function sp_nhs_flu_unavailable(): bool {
+    static $out = null;
+    if ( null === $out ) {
+        $page = get_page_by_path( 'flu-vaccinations' );
+        $out  = $page ? (bool) get_post_meta( $page->ID, 'fv_nhs_unavailable', true ) : false;
+    }
+    return $out;
+}
+
 /** The defaults with each link made a full address. */
 function sp_awards_linked( array $awards ): array {
     return array_map( function ( $d ) {
