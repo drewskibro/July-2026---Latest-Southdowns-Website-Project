@@ -28,6 +28,16 @@ $fv_stats = sp_rows( 'fv_stats', [
     [ 'value' => 'Free',      'label' => 'NHS Vaccinations',     'caption' => 'For eligible patients' ],
     [ 'value' => '4',         'label' => 'Hampshire Locations',  'caption' => 'Book at your nearest branch' ],
 ], [ 'value' => 'value', 'label' => 'label', 'caption' => 'caption' ] );
+// Private flu out of stock (switch on this page's Private Flu Jab tab): its stat says so.
+$fv_priv_out = sp_private_flu_out_of_stock();
+if ( $fv_priv_out ) {
+    foreach ( $fv_stats as &$fv_s ) {
+        if ( false !== stripos( wp_strip_all_tags( (string) ( $fv_s['label'] ?? '' ) ), 'private flu' ) ) {
+            $fv_s['caption'] = 'Currently out of stock';
+        }
+    }
+    unset( $fv_s );
+}
 
 // ── Who is eligible (short list) ───────────────────────────────────────────
 $fv_eligible = sp_rows( 'fv_eligible', [
@@ -279,11 +289,22 @@ $fv_steps = sp_rows( 'fv_steps', [
       <div class="fv-reveal rounded-3xl p-8 md:p-10 text-white relative overflow-hidden flex flex-col justify-center" style="background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #3b82f6 100%);">
         <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full translate-x-1/3 -translate-y-1/3"></div>
         <div class="relative z-10">
+          <?php if ( $fv_priv_out ) : ?>
+          <span class="inline-block text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wide mb-5 font-jost" style="background:#fee2e2;color:#991b1b;" data-fv-out-of-stock>Currently Out of Stock</span>
+          <?php else : ?>
           <span class="inline-block bg-amber-400 text-blue-900 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wide mb-5 font-jost"><?php echo sp_field( 'fv_priv_offer', 'No Eligibility Criteria' ); ?></span>
+          <?php endif; ?>
           <div class="flex items-end gap-2 mb-3">
             <span class="text-6xl md:text-7xl font-bold font-jost"><?php echo sp_field( 'fv_priv_price', '£27.50' ); ?></span>
             <span class="text-blue-100 text-lg mb-3 font-jost"><?php echo sp_field( 'fv_priv_price_suffix', 'per private flu jab' ); ?></span>
           </div>
+          <?php if ( $fv_priv_out ) : ?>
+          <p class="text-blue-100 text-lg leading-relaxed mb-7 font-jost">We&rsquo;ve run out of private flu vaccine for now, so private flu jabs can&rsquo;t be booked at the moment. We&rsquo;ll update this page as soon as more stock arrives.</p>
+          <a href="#nhs-eligibility" class="inline-flex items-center gap-2 bg-white text-blue-700 font-bold px-7 py-3.5 rounded-full hover:bg-blue-50 transition-colors shadow-lg font-jost">
+            Check if you qualify for a free NHS flu jab
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+          <?php else : ?>
           <p class="text-blue-100 text-lg leading-relaxed mb-7 font-jost"><?php echo sp_field( 'fv_priv_body', 'Don&rsquo;t qualify for a free NHS vaccination? Our convenient private flu jab service gives adults fast, reliable protection against seasonal flu &mdash; no appointment marathon, no GP referral.' ); ?></p>
           <ul class="space-y-3 mb-8">
             <?php foreach ( sp_list( 'fv_priv_points', [ 'Available to adults of all eligibilities', 'Administered by a trained pharmacist', 'Same-day &amp; walk-in appointments', 'Protection against this year&rsquo;s flu strain' ] ) as $point ) : ?>
@@ -297,6 +318,7 @@ $fv_steps = sp_rows( 'fv_steps', [
             <?php echo sp_field( 'fv_priv_btn', 'Book Your Private Flu Jab' ); ?>
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
+          <?php endif; ?>
         </div>
       </div>
 
@@ -306,6 +328,13 @@ $fv_steps = sp_rows( 'fv_steps', [
           <div class="badge-rule w-10 h-px bg-slate-800/20"></div>
           <span class="badge-text text-slate-500 text-sm font-light tracking-[0.15em] uppercase font-jost"><?php echo sp_field( 'fv_priv_r_eyebrow', 'Private Flu Vaccination' ); ?></span>
         </div>
+        <?php if ( $fv_priv_out ) : ?>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-5 font-jost">Private Flu Jabs Are Currently Out of Stock</h2>
+        <div class="space-y-4 text-lg text-gray-600 leading-relaxed font-jost">
+          <p>Our private flu vaccine has run out for this season, so we can&rsquo;t book private flu jabs at the moment. We&rsquo;ll update this page as soon as more stock arrives.</p>
+          <p>You may be able to get a free NHS flu vaccination instead. <a href="#nhs-eligibility" class="text-blue-600 font-semibold underline underline-offset-2">Check who qualifies</a>.</p>
+        </div>
+        <?php else : ?>
         <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-5 font-jost"><?php echo sp_field( 'fv_priv_r_heading', 'Where Can I Get a Private Flu Jab?' ); ?></h2>
         <div class="space-y-4 text-lg text-gray-600 leading-relaxed font-jost">
           <?php echo sp_field( 'fv_priv_r_body', '<p>Wondering <em>&ldquo;where can I get a private flu jab near me?&rdquo;</em> &mdash; you&rsquo;re in the right place. Southdowns Pharmacy Group offers private flu vaccinations across <strong>Emsworth, Havant, Leigh Park and Rowlands Castle</strong>.</p><p>Appointments are available at all of our pharmacy locations, and many slots can be booked same-day. Our flu vaccine private service is ideal for anyone who wants quick, dependable protection without the wait.</p>' ); ?>
@@ -320,6 +349,7 @@ $fv_steps = sp_rows( 'fv_steps', [
             <div class="text-sm text-gray-500 font-jost">Appointments available</div>
           </div>
         </div>
+        <?php endif; ?>
       </div>
 
     </div>
@@ -455,6 +485,12 @@ $fv_steps = sp_rows( 'fv_steps', [
         ['<polyline points="20 6 9 17 4 12"/>', 'NHS &amp; Private Jabs'],
         ['<path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>', '£27.50 Private Flu Jab'],
       ], [ 1 => 'text' ] );
+      if ( $fv_priv_out ) {
+          // No price pill for a jab that cannot be booked.
+          $fv_pills = array_values( array_filter( $fv_pills, function ( $pl ) {
+              return false === stripos( wp_strip_all_tags( (string) ( $pl[1] ?? '' ) ), 'private flu' );
+          } ) );
+      }
       foreach ( $fv_pills as $pill ) : ?>
       <div class="flex items-center gap-2 bg-white/15 backdrop-blur-sm text-white text-sm font-medium px-4 py-2 rounded-full border border-white/20 font-jost">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><?php echo $pill[0]; ?></svg>

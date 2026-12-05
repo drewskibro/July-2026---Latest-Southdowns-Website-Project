@@ -470,6 +470,20 @@ function sp_awards(): array {
     return $rows ?: sp_awards_linked( $defaults );
 }
 
+/**
+ * Whether private flu jabs are out of stock: the "Private flu out of stock"
+ * switch on the Flu Vaccinations page (Private Flu Jab tab). Used by that
+ * page and the Services menu; switch it off when stock arrives.
+ */
+function sp_private_flu_out_of_stock(): bool {
+    static $out = null;
+    if ( null === $out ) {
+        $page = get_page_by_path( 'flu-vaccinations' );
+        $out  = $page ? (bool) get_post_meta( $page->ID, 'fv_priv_out_of_stock', true ) : false;
+    }
+    return $out;
+}
+
 /** The defaults with each link made a full address. */
 function sp_awards_linked( array $awards ): array {
     return array_map( function ( $d ) {
