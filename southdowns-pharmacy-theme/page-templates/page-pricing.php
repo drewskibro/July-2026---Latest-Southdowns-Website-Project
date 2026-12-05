@@ -113,7 +113,8 @@ $pr_pills = sp_list( 'pr_hero_pills', [ 'NHS &amp; Private Services', '4 Hampshi
           <?php foreach ( $pr_c['services'] as $pr_s ) :
             $pr_price = trim( (string) $pr_s['price'] );
             $pr_num   = (float) preg_replace( '/[^0-9.]/', '', $pr_price );
-            $pr_free  = $pr_price !== '' && $pr_num == 0.0;
+            // "Free" only for a price that is a number and zero, never for words such as "Out of stock".
+            $pr_free  = $pr_price !== '' && preg_match( '/\d/', $pr_price ) && $pr_num == 0.0;
           ?>
           <li class="flex items-center justify-between gap-4 py-3.5">
             <div class="min-w-0">

@@ -125,7 +125,7 @@ $destinations = [
                     </a>
                     <a href="<?php echo esc_url( home_url( '/flu-vaccinations/#private-flu' ) ); ?>" class="mega-dd-link">
                       <div class="mega-dd-link-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.249-8.25-3.286z"/></svg></div>
-                      <div class="mega-dd-link-content"><span class="mega-dd-link-name">Private Flu Jab</span><span class="mega-dd-link-desc">Quick seasonal jab, no NHS criteria</span></div>
+                      <div class="mega-dd-link-content"><span class="mega-dd-link-name">Private Flu Jab</span><span class="mega-dd-link-desc"><?php echo sp_private_flu_out_of_stock() ? 'Currently out of stock' : 'Quick seasonal jab, no NHS criteria'; ?></span></div>
                     </a>
                     <a href="<?php echo esc_url( home_url( '/private-covid/' ) ); ?>" class="mega-dd-link">
                       <div class="mega-dd-link-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg></div>

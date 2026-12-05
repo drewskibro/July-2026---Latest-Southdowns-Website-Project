@@ -204,6 +204,27 @@ function sp_pricing_defaults(): array {
  * @return array<int,array{name:string,description:string,services:array}>
  */
 function sp_pricing(): array {
+	return sp_pricing_stock( sp_pricing_rows() );
+}
+
+/** While private flu is out of stock (Flu Vaccinations page switch), its prices say so. */
+function sp_pricing_stock( array $cats ): array {
+	if ( ! function_exists( 'sp_private_flu_out_of_stock' ) || ! sp_private_flu_out_of_stock() ) {
+		return $cats;
+	}
+	foreach ( $cats as &$cat ) {
+		foreach ( $cat['services'] as &$svc ) {
+			if ( false !== stripos( (string) $svc['name'], 'private flu' ) ) {
+				$svc['price'] = 'Out of stock';
+			}
+		}
+		unset( $svc );
+	}
+	unset( $cat );
+	return $cats;
+}
+
+function sp_pricing_rows(): array {
 	$defaults = sp_pricing_defaults();
 
 	if ( ! function_exists( 'have_rows' ) || ! have_rows( 'pricing_categories' ) ) {
