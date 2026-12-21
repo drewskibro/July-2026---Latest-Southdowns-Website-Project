@@ -79,6 +79,8 @@ $last_updated = sp_field( 'legal_updated', 'November 2026' );
       <p>The emails our travel planner sends are sent for us by Brevo, an email service. It holds your email address, and your first name and trip if you asked us to keep in touch, on our behalf and for that purpose only.</p>
       <p>If you ask our travel planner for an email reminder, we keep your email address, your first name if you give one, the country and your travel date until the reminder is sent or you cancel it, and then delete them. We email you once to confirm and once to remind you.</p>
       <p>If you also ask our travel planner to keep in touch, we keep your first name, your email address, the country and your travel date to email you travel health news and offers, until you unsubscribe. Every email has a link to do that.</p>
+      <?php /* The Travel Planner's travel health book: the line Travel Planner > Settings gives beside the book's switch (PRIV-1, the signed sign-off pack v2, 21 December 2026). Keep it while the book is on. */ ?>
+      <p>If you ask our travel planner for a travel health book, we keep your first name, your email address and your trip (the country, your dates, the kind of trip and the first names of anyone going with you) on our website, because you asked for it: to make your book and its private page, and to email it to you. We email you again before you fly only if the travel health advice for your country changes. We delete these details 30 days after you're home, or 90 days after you fly if you didn't give a return date, unless you also ask us to keep in touch. Gildhart, which runs our travel planner, turns your book into a PDF for us on its service in the UK. It sees your book only while it does that, and keeps nothing. If you also tick for reminders, we use the same details, with your consent, to email you about booking a travel consultation: two weeks before the date your book says to start by, on that date, and once more a week after you're home. Every reminder has a link to stop them.</p>
 
       <h3>How We Use Your Information</h3>
       <p>We may use your personal information to:</p>
@@ -113,7 +115,7 @@ $last_updated = sp_field( 'legal_updated', 'November 2026' );
       <ul>
         <li><strong>Stripe</strong> — payment processing (<a href="https://stripe.com/gb/privacy" target="_blank" rel="noopener noreferrer">stripe.com</a>)</li>
         <li><strong>Amelia</strong> — online booking system</li>
-        <li><strong>Gildhart (PharmoDigital Ltd)</strong> — digital marketing, website design and management (<a href="https://gildhart.com" target="_blank" rel="noopener noreferrer">gildhart.com</a>)</li>
+        <li><strong>Gildhart (PharmoDigital Ltd)</strong> — digital marketing, website design and management, and our travel planner and its travel health books (<a href="https://gildhart.com" target="_blank" rel="noopener noreferrer">gildhart.com</a>)</li>
         <li><strong>Google Analytics</strong> — website analytics</li>
         <li><strong>Kinsta</strong> — website hosting</li>
       </ul>
